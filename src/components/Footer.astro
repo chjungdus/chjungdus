@@ -50,6 +50,8 @@ const legalLinks = {
 };
 
 const services = footerServicesList[lang];
+
+const creditLabel = { es: 'Web creada por', en: 'Website by', de: 'Website von' };
 ---
 
 <footer class="bg-gray-900 text-gray-400">
@@ -154,6 +156,7 @@ const services = footerServicesList[lang];
         {legalLinks[lang].map(link => (
           <a href={link.href} class="text-gray-600 hover:text-gray-400 text-xs transition-colors">{link.label}</a>
         ))}
+        <span class="text-gray-600 text-xs">{creditLabel[lang]} <a href="https://nexuzo.de" target="_blank" rel="noopener" class="hover:text-gray-400 transition-colors">Nexuzo</a></span>
       </div>
     </div>
   </div>
