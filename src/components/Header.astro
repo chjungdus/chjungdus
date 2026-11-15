@@ -20,10 +20,18 @@ const navLinks = [
   { href: `${langBase}/contacto/`, label: tr.navContact },
 ];
 
+// Rechtsseiten heißen je Sprache anders; ohne diese Zuordnung entstehen 404-Links im Sprachwechsler.
+const legalSlugs = [
+  { es: 'privacidad', en: 'privacy', de: 'datenschutz' },
+  { es: 'aviso-legal', en: 'legal-notice', de: 'impressum' },
+  { es: 'condiciones', en: 'terms', de: 'agb' },
+];
+const legal = legalSlugs.find(l => Object.values(l).includes(page));
+const slugFor = (l: Lang) => (legal ? `${legal[l]}/` : pageSlug);
 const langPaths: Record<Lang, string> = {
-  es: `${b}/${pageSlug}`,
-  en: `${b}/en/${pageSlug}`,
-  de: `${b}/de/${pageSlug}`,
+  es: `${b}/${slugFor('es')}`,
+  en: `${b}/en/${slugFor('en')}`,
+  de: `${b}/de/${slugFor('de')}`,
 };
 
 const homeHref = lang === 'es' ? `${b}/` : `${b}/${lang}/`;

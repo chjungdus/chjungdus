@@ -28,9 +28,20 @@ if (pathname.startsWith('/en/')) baseSlug = pathname.slice(3);
 else if (pathname.startsWith('/de/')) baseSlug = pathname.slice(3);
 
 const canonicalUrl = `${siteUrl}${pathname}`;
-const esUrl = `${siteUrl}${baseSlug}`;
-const enUrl = `${siteUrl}/en${baseSlug}`;
-const deUrl = `${siteUrl}/de${baseSlug}`;
+
+// Nur Seiten, die es in allen drei Sprachen gibt, bekommen hreflang-Alternativen
+// (sonst verweist Google auf nicht vorhandene /en/- und /de/-Seiten = 404).
+const legalSlugs = [
+  { es: '/privacidad/', en: '/privacy/', de: '/datenschutz/' },
+  { es: '/aviso-legal/', en: '/legal-notice/', de: '/impressum/' },
+  { es: '/condiciones/', en: '/terms/', de: '/agb/' },
+];
+const translatedSlugs = ['/', '/servicios/', '/nosotros/', '/referencias/', '/zona/', '/contacto/', '/fin-de-obra/', '/limpieza-profunda/', '/tapiceria/'];
+const legalEntry = legalSlugs.find(l => Object.values(l).includes(baseSlug));
+const hasAlternates = !noAlternates && (legalEntry !== undefined || translatedSlugs.includes(baseSlug));
+const esUrl = `${siteUrl}${legalEntry ? legalEntry.es : baseSlug}`;
+const enUrl = `${siteUrl}/en${legalEntry ? legalEntry.en : baseSlug}`;
+const deUrl = `${siteUrl}/de${legalEntry ? legalEntry.de : baseSlug}`;
 const ogImage = `${siteUrl}/images/van-logo.jpeg`;
 ---
 
@@ -46,7 +57,7 @@ const ogImage = `${siteUrl}/images/van-logo.jpeg`;
     <link rel="canonical" href={canonicalUrl} />
 
     <!-- hreflang alternates -->
-    {!noAlternates && (
+    {hasAlternates && (
       <>
         <link rel="alternate" hreflang="es" href={esUrl} />
         <link rel="alternate" hreflang="en" href={enUrl} />
