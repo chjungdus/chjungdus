@@ -3,7 +3,7 @@ export type Lang = 'es' | 'en' | 'de';
 export const translations = {
   es: {
     // Meta
-    siteTitle: 'Limpiezas en Las Merindades | Empresa de limpieza en Espinosa de los Monteros',
+    siteTitle: 'Limpiezas en Las Merindades | Empresa de limpieza El Valle',
     siteDescription: 'Limpiezas en Las Merindades: empresa de limpieza en Espinosa de los Monteros, Villarcayo, Medina de Pomar, Valle de Mena y Trespaderne. Hogar, fin de obra, tapicerías y cristales. Presupuesto gratis.',
 
     // Header
@@ -156,7 +156,7 @@ export const translations = {
   },
 
   en: {
-    siteTitle: 'Limpiezas El Valle | Cleaning Service in Espinosa de los Monteros & Las Merindades',
+    siteTitle: 'Limpiezas El Valle | Cleaning Service in Las Merindades',
     siteDescription: 'Professional cleaning company in Espinosa de los Monteros and Las Merindades. Domestic, post-construction, upholstery, deep cleaning and glass. Free quote.',
 
     navHome: 'Home',
@@ -296,7 +296,7 @@ export const translations = {
   },
 
   de: {
-    siteTitle: 'Limpiezas El Valle | Reinigungsservice in Espinosa de los Monteros & Las Merindades',
+    siteTitle: 'Limpiezas El Valle | Reinigungsservice in Las Merindades',
     siteDescription: 'Professionelles Reinigungsunternehmen in Espinosa de los Monteros und Las Merindades. Haushalts-, Bau-, Polster- und Grundreinigung sowie Glasreinigung. Kostenloser Kostenvoranschlag.',
 
     navHome: 'Start',
