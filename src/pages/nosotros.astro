@@ -7,10 +7,10 @@ import ComoTrabajamos from '../components/ComoTrabajamos.astro';
 import Footer from '../components/Footer.astro';
 const lang = 'es' as const;
 ---
-<Layout lang={lang}>
+<Layout lang={lang} title="Sobre nosotros | Limpiezas El Valle, Las Merindades" description="Conoce Limpiezas El Valle, empresa de limpieza local en Espinosa de los Monteros: cómo trabajamos y por qué nos eligen en Las Merindades.">
   <Header lang={lang} page="nosotros" />
   <main>
-    <SobreNosotros lang={lang} />
+    <SobreNosotros lang={lang} h1 />
     <PorQueElegirnos lang={lang} />
     <ComoTrabajamos lang={lang} />
   </main>
