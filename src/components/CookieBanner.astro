@@ -4,9 +4,9 @@ interface Props { lang: Lang; }
 const { lang } = Astro.props;
 
 const t = {
-  es: { text: 'Usamos una analítica sencilla para contar visitas y cuántas personas llaman o escriben por WhatsApp. No usamos publicidad ni vendemos datos.', accept: 'Aceptar', reject: 'Rechazar', more: 'Más información', href: '/privacidad/' },
-  en: { text: 'We use simple analytics to count visits and how many people call or message us on WhatsApp. No advertising, no selling of data.', accept: 'Accept', reject: 'Decline', more: 'More information', href: '/en/privacy/' },
-  de: { text: 'Wir nutzen eine einfache Statistik, um Besuche und die Zahl der Anrufe und WhatsApp-Nachrichten zu zählen. Keine Werbung, kein Datenverkauf.', accept: 'Akzeptieren', reject: 'Ablehnen', more: 'Mehr erfahren', href: '/de/datenschutz/' },
+  es: { text: 'Usamos una analítica sencilla para contar visitas y cuántas personas llaman o escriben por WhatsApp. No usamos publicidad ni vendemos datos.', accept: 'Aceptar', reject: 'Rechazar', more: 'Política de privacidad', href: '/privacidad/' },
+  en: { text: 'We use simple analytics to count visits and how many people call or message us on WhatsApp. No advertising, no selling of data.', accept: 'Accept', reject: 'Decline', more: 'Privacy policy', href: '/en/privacy/' },
+  de: { text: 'Wir nutzen eine einfache Statistik, um Besuche und die Zahl der Anrufe und WhatsApp-Nachrichten zu zählen. Keine Werbung, kein Datenverkauf.', accept: 'Akzeptieren', reject: 'Ablehnen', more: 'Datenschutzerklärung', href: '/de/datenschutz/' },
 }[lang];
 ---
 
