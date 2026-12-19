@@ -17,6 +17,9 @@ export default defineConfig({
     }),
   ],
   site: 'https://limpiezas-el-valle.es',
+  redirects: {
+    '/limpieza-en-las-merindades/': '/',
+  },
   i18n: {
     defaultLocale: 'es',
     locales: ['es', 'en', 'de'],
