@@ -22,6 +22,16 @@ const services = [
   { title: 'Limpieza de fin de obra', desc: 'Polvo de obra, restos de material y acabados tras reformas. Desde 4 € / m².', href: '/fin-de-obra/' },
   { title: 'Limpieza de tapicerías', desc: 'Sofás, sillones y colchones con maquinaria Kärcher de inyección-extracción.', href: '/tapiceria/' },
   { title: 'Limpieza profunda y cristales', desc: 'Limpieza a fondo de viviendas y locales; ventanas y cristaleras sin marcas.', href: '/limpieza-profunda/' },
+  { title: 'Comunidades de vecinos', desc: 'Portales, escaleras y zonas comunes, con frecuencia semanal, quincenal o mensual.', href: '/referencias/' },
+  { title: 'Oficinas, locales y hostelería', desc: 'Mantenimiento periódico para negocios, con factura.', href: '/servicios/' },
+];
+
+// Nur Angaben, die auch sonst auf der Website stehen (Preise, Zeiten, Ablauf).
+const faqs = [
+  { q: `¿Cuánto cuesta la limpieza en ${name}?`, a: 'La limpieza doméstica cuesta 13 € por hora y la limpieza de fin de obra, desde 4 € por m² según el estado de la obra. Fuera de Espinosa de los Monteros se suma el desplazamiento, a 1 € por kilómetro. El presupuesto es gratuito y sin compromiso.' },
+  { q: `¿Limpiáis comunidades de vecinos y negocios en ${name}?`, a: 'Sí. Limpiamos portales, escaleras y zonas comunes, además de oficinas, locales comerciales y establecimientos hosteleros. La frecuencia puede ser semanal, quincenal o mensual.' },
+  { q: '¿Tengo que poner yo los productos de limpieza?', a: 'No. Llevamos siempre todo el material y los productos necesarios para el trabajo.' },
+  { q: '¿Cómo pido presupuesto?', a: 'Llama o escribe por WhatsApp al 605 984 005, de lunes a viernes de 9:00 a 19:00 h. Cuéntanos qué espacio es, sus metros aproximados y con qué frecuencia necesitas la limpieza.' },
 ];
 
 const towns = [
@@ -79,6 +89,22 @@ const towns = [
           ))}
         </div>
         <p class="text-gray-500 text-sm mt-8">Desplazamiento fuera de Espinosa de los Monteros: 1 € / km. Presupuesto siempre gratuito y sin compromiso. Atendemos de lunes a viernes de 9:00 a 19:00 h.</p>
+      </div>
+    </section>
+
+    <section class="py-16 md:py-20 bg-white">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="border-l-4 border-eco-600 pl-6 mb-10">
+          <h2 class="text-3xl font-extrabold text-gray-900">Preguntas frecuentes en {name}</h2>
+        </div>
+        <div class="space-y-8">
+          {faqs.map(f => (
+            <div>
+              <h3 class="font-bold text-gray-900 mb-2">{f.q}</h3>
+              <p class="text-gray-600 leading-relaxed">{f.a}</p>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
 

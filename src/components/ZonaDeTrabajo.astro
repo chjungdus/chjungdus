@@ -14,12 +14,19 @@ const municipioNotes = {
 
 const notes = municipioNotes[lang];
 
-const municipios = [
+const photoAlt = {
+  es: 'Furgoneta de Eco Limpiezas El Valle, Espinosa de los Monteros: comunidades de vecinos, casas particulares, casas rurales, oficinas, tapicerías y cristales',
+  en: 'Eco Limpiezas El Valle van, Espinosa de los Monteros',
+  de: 'Firmenwagen von Eco Limpiezas El Valle, Espinosa de los Monteros',
+};
+
+// Ortsseiten gibt es nur auf Spanisch, deshalb wird nur dort verlinkt.
+const municipios: { name: string; note: string; href?: string }[] = [
   { name: 'Espinosa de los Monteros', note: notes.main },
-  { name: 'Villarcayo de Merindad de Castilla la Vieja', note: notes.capital },
-  { name: 'Medina de Pomar', note: '' },
-  { name: 'Trespaderne', note: '' },
-  { name: 'Valle de Mena', note: '' },
+  { name: 'Villarcayo de Merindad de Castilla la Vieja', note: notes.capital, href: '/limpieza-villarcayo/' },
+  { name: 'Medina de Pomar', note: '', href: '/limpieza-medina-de-pomar/' },
+  { name: 'Trespaderne', note: '', href: '/limpieza-trespaderne/' },
+  { name: 'Valle de Mena', note: '', href: '/limpieza-valle-de-mena/' },
   { name: 'Merindad de Sotoscueva', note: '' },
   { name: 'Merindad de Cuesta Urria', note: '' },
   { name: 'Merindad de Montija', note: '' },
@@ -58,7 +65,9 @@ const municipios = [
                 <svg class="w-4 h-4 text-eco-600 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
                   <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/>
                 </svg>
-                <span class="text-gray-800 font-medium text-sm">{m.name}</span>
+                {lang === 'es' && m.href
+                  ? <a href={m.href} class="text-eco-700 hover:text-eco-900 underline font-medium text-sm">{m.name}</a>
+                  : <span class="text-gray-800 font-medium text-sm">{m.name}</span>}
               </div>
               {m.note && <span class="text-eco-700 text-xs font-semibold bg-eco-50 border border-eco-200 px-2 py-0.5">{m.note}</span>}
             </div>
@@ -82,13 +91,12 @@ const municipios = [
       </div>
 
       <div class="space-y-6">
-        <div class="w-full aspect-video bg-gray-100 border border-dashed border-gray-300 hover:border-eco-400 hover:bg-eco-50 transition-colors duration-200 flex flex-col items-center justify-center group">
-          <svg class="w-12 h-12 text-gray-400 group-hover:text-eco-500 mb-3 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-          </svg>
-          <p class="text-gray-500 font-medium group-hover:text-eco-700 transition-colors">{tr.zonePhotoLabel}</p>
-          <p class="text-gray-400 text-sm mt-1">{tr.zonePhotoSub}</p>
-        </div>
+        <img
+          src="/images/van-lateral.jpeg"
+          alt={photoAlt[lang]}
+          width="1280" height="720" loading="lazy" decoding="async"
+          class="w-full aspect-video object-cover border border-gray-200"
+        />
 
         <div class="bg-eco-800 p-6 text-white">
           <div class="flex items-start gap-4">
