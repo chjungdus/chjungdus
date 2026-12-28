@@ -42,15 +42,15 @@ const whatsapp = 'https://wa.me/34605984005?text=Hallo%2C%20ich%20m%C3%B6chte%20
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {[
-            { icon: '🧹', title: 'Baustaub & Gips', desc: 'Vollständige Beseitigung von feinem Baustaub von allen Oberflächen, Ecken und Decken.' },
-            { icon: '🪟', title: 'Fenster & Rahmen', desc: 'Gründliche Reinigung von neu eingebauten Scheiben, Rahmen, Profilen und Beschlägen.' },
-            { icon: '🔧', title: 'Silikon & Farbe', desc: 'Entfernung von Silikonresten, Farbspritzern und Klebstoffen von Oberflächen und Sanitärgegenständen.' },
-            { icon: '🪴', title: 'Böden & Fliesen', desc: 'Reinigung von Bodenbelägen, Fliesen und Fugen zur Entfernung von Baumörtel und Rückständen.' },
-            { icon: '🚿', title: 'Neue Sanitärobjekte', desc: 'Auspacken und Erstreinigung von Toiletten, Waschbecken, Duschwannen und Badewannen.' },
-            { icon: '🍳', title: 'Küche & Heizkörper', desc: 'Entfetten neuer Küchen, Reinigen von Heizkörpern, Tischlerarbeiten und Abschlusselementen.' },
+            { title: 'Baustaub & Gips', desc: 'Vollständige Beseitigung von feinem Baustaub von allen Oberflächen, Ecken und Decken.' },
+            { title: 'Fenster & Rahmen', desc: 'Gründliche Reinigung von neu eingebauten Scheiben, Rahmen, Profilen und Beschlägen.' },
+            { title: 'Silikon & Farbe', desc: 'Entfernung von Silikonresten, Farbspritzern und Klebstoffen von Oberflächen und Sanitärgegenständen.' },
+            { title: 'Böden & Fliesen', desc: 'Reinigung von Bodenbelägen, Fliesen und Fugen zur Entfernung von Baumörtel und Rückständen.' },
+            { title: 'Neue Sanitärobjekte', desc: 'Auspacken und Erstreinigung von Toiletten, Waschbecken, Duschwannen und Badewannen.' },
+            { title: 'Küche & Heizkörper', desc: 'Entfetten neuer Küchen, Reinigen von Heizkörpern, Tischlerarbeiten und Abschlusselementen.' },
           ].map(f => (
             <div class="bg-white border border-gray-200 p-6">
-              <div class="text-3xl mb-3">{f.icon}</div>
+              <svg class="w-6 h-6 text-eco-600 mb-3" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
               <h3 class="font-bold text-gray-900 mb-2">{f.title}</h3>
               <p class="text-gray-500 text-sm leading-relaxed">{f.desc}</p>
             </div>

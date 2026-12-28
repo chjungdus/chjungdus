@@ -1,0 +1,223 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import { serviciosEs, municipiosEs, googleMapsUrl } from '../data/servicios';
+
+interface Foto { src: string; alt: string; w: number; h: number; }
+interface Props {
+  slug: string;
+  title: string;
+  description: string;
+  h1: string;
+  intro: string;
+  datos: string[];
+  foto: Foto;
+  textoTitulo: string;
+  texto: string[];
+  textoFoto?: Foto;
+  incluyeTitulo: string;
+  incluye: { title: string; desc: string; href?: string }[];
+  preciosTitulo: string;
+  precios: { item: string; price: string }[];
+  preciosNota: string;
+  // Nur Bewertungen, die wörtlich so im Google-Profil stehen.
+  resena: { texto: string; autor: string };
+  comparaciones?: { titulo: string; antes: Foto; despues: Foto }[];
+  faqs: { q: string; a: string }[];
+  whatsappTexto: string;
+  ctaTitulo: string;
+  // true, wenn es die Seite auch auf Englisch und Deutsch gibt.
+  traducida?: boolean;
+  // Ortsseiten: anderer Navigationspfad, Liste der Dörfer, keine doppelte Leistungsliste am Ende.
+  migas?: { href: string; label: string };
+  pueblos?: string[];
+  esMunicipio?: boolean;
+}
+const p = Astro.props;
+const lang = 'es' as const;
+const phone = 'tel:+34605984005';
+const whatsapp = `https://wa.me/34605984005?text=${encodeURIComponent(p.whatsappTexto)}`;
+const otros = serviciosEs.filter(s => s.href !== p.slug);
+const municipios = municipiosEs.filter(m => m.href !== p.slug);
+const migas = p.migas ?? { href: '/servicios/', label: 'Servicios' };
+const siteUrl = 'https://limpiezas-el-valle.es';
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: p.h1,
+  description: p.description,
+  url: `${siteUrl}${p.slug}`,
+  image: `${siteUrl}/images/${p.foto.src}`,
+  provider: { '@id': `${siteUrl}/#business` },
+  areaServed: p.pueblos ? p.pueblos.map(name => ({ '@type': 'City', name })) : { '@type': 'AdministrativeArea', name: 'Las Merindades' },
+};
+const check = 'M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z';
+---
+<Layout lang={lang} title={p.title} description={p.description} noAlternates={!p.traducida} schema={schema} image={p.foto.src}>
+  <Header lang={lang} page={p.traducida ? p.slug.replaceAll('/', '') : ''} />
+  <main>
+
+    <section id="inicio" class="bg-eco-900 text-white">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-16 lg:py-20 grid grid-cols-1 lg:grid-cols-5 gap-10 lg:gap-14 items-center">
+        <div class="lg:col-span-3">
+          <nav aria-label="Ruta de navegación" class="text-eco-300 text-sm mb-5">
+            <a href="/" class="hover:text-white hover:underline">Inicio</a>
+            <span aria-hidden="true" class="mx-1.5">/</span>
+            <a href={migas.href} class="hover:text-white hover:underline">{migas.label}</a>
+          </nav>
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight mb-5">{p.h1}</h1>
+          <p class="text-eco-100 text-lg leading-relaxed mb-7">{p.intro}</p>
+          <div class="flex flex-col sm:flex-row gap-3">
+            <a href={phone} class="inline-flex items-center justify-center bg-white text-eco-900 hover:bg-eco-50 px-7 py-4 font-bold text-base transition-colors duration-150">Llamar: 605 984 005</a>
+            <a href={whatsapp} target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center border-2 border-eco-400 text-white hover:bg-eco-800 px-7 py-4 font-bold text-base transition-colors duration-150">Pedir precio por WhatsApp</a>
+          </div>
+          <ul class="mt-7 flex flex-wrap gap-x-6 gap-y-2">
+            {p.datos.map(d => (
+              <li class="flex items-center gap-2 text-eco-100 text-sm">
+                <svg class="w-4 h-4 text-eco-300 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d={check} clip-rule="evenodd"/></svg>
+                {d}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <img src={`/images/${p.foto.src}`} alt={p.foto.alt} width={p.foto.w} height={p.foto.h} decoding="async"
+          class="lg:col-span-2 w-full h-64 sm:h-80 lg:h-[26rem] object-cover" />
+      </div>
+    </section>
+
+    <section class="py-14 md:py-20 bg-white">
+      <div class={`max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 gap-10 lg:gap-14 items-center ${p.textoFoto ? 'lg:grid-cols-5' : ''}`}>
+        <div class={p.textoFoto ? 'lg:col-span-3' : 'max-w-3xl'}>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-gray-900 border-l-4 border-eco-600 pl-6 mb-7">{p.textoTitulo}</h2>
+          {p.texto.map(t => <p class="text-gray-600 leading-relaxed mb-5 last:mb-0 servicio-texto" set:html={t} />)}
+          {p.pueblos && (
+            <p class="mt-6 border-t border-gray-200 pt-5 text-gray-600 text-sm leading-relaxed">
+              <strong class="text-gray-900">También vamos a:</strong> {p.pueblos.join(', ')}.
+            </p>
+          )}
+        </div>
+        {p.textoFoto && (
+          <img src={`/images/${p.textoFoto.src}`} alt={p.textoFoto.alt} width={p.textoFoto.w} height={p.textoFoto.h} loading="lazy" decoding="async"
+            class="lg:col-span-2 w-full h-72 lg:h-96 object-cover" />
+        )}
+      </div>
+    </section>
+
+    <section class="py-14 md:py-20 bg-gray-50">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-gray-900 border-l-4 border-eco-600 pl-6 mb-9">{p.incluyeTitulo}</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {p.incluye.map(i => i.href ? (
+            <a href={i.href} class="group bg-white border border-gray-200 hover:border-eco-500 p-6 transition-colors duration-150">
+              <h3 class="font-bold text-gray-900 group-hover:text-eco-700 mb-2">{i.title}</h3>
+              <p class="text-gray-600 text-sm leading-relaxed">{i.desc}</p>
+            </a>
+          ) : (
+            <div class="bg-white border border-gray-200 p-6">
+              <h3 class="font-bold text-gray-900 mb-2">{i.title}</h3>
+              <p class="text-gray-600 text-sm leading-relaxed servicio-texto" set:html={i.desc} />
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    {p.comparaciones && (
+      <section class="py-14 md:py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-gray-900 border-l-4 border-eco-600 pl-6 mb-9">Antes y después</h2>
+          <div class={`grid grid-cols-1 gap-6 ${p.comparaciones.length > 1 ? 'md:grid-cols-2' : 'max-w-2xl'}`}>
+            {p.comparaciones.map(c => (
+              <figure class="border border-gray-200">
+                <div class="grid grid-cols-2">
+                  {[{ f: c.antes, l: 'Antes', k: 'bg-gray-900' }, { f: c.despues, l: 'Después', k: 'bg-eco-700' }].map(x => (
+                    <div class="relative">
+                      <img src={`/images/${x.f.src}`} alt={x.f.alt} width={x.f.w} height={x.f.h} loading="lazy" decoding="async" class="w-full aspect-[3/4] object-cover" />
+                      <span class={`absolute top-3 left-3 text-white text-xs font-bold px-3 py-1 ${x.k}`}>{x.l}</span>
+                    </div>
+                  ))}
+                </div>
+                <figcaption class="px-5 py-4 text-gray-600 text-sm">{c.titulo}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <section id="precios" class={`py-14 md:py-20 ${p.comparaciones ? 'bg-gray-50' : 'bg-white'}`}>
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-5 gap-10 lg:gap-14 items-start">
+        <div class="lg:col-span-3">
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-gray-900 border-l-4 border-eco-600 pl-6 mb-7">{p.preciosTitulo}</h2>
+          <table class="w-full border border-gray-200 bg-white text-left">
+            <tbody>
+              {p.precios.map(x => (
+                <tr class="border-b border-gray-200 last:border-0">
+                  <th scope="row" class="px-4 sm:px-5 py-4 font-normal text-gray-700">{x.item}</th>
+                  <td class="px-4 sm:px-5 py-4 font-bold text-eco-700 text-right whitespace-nowrap">{x.price}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p class="text-gray-500 text-sm mt-4">{p.preciosNota}</p>
+        </div>
+        <figure class="lg:col-span-2 bg-eco-900 text-white p-7 md:p-8">
+          <p class="text-eco-200 text-sm font-semibold mb-4">Reseña en Google, 5 de 5</p>
+          <blockquote class="text-lg leading-relaxed">«{p.resena.texto}»</blockquote>
+          <figcaption class="mt-5 pt-5 border-t border-eco-700 flex flex-wrap items-center justify-between gap-3">
+            <span class="font-bold">{p.resena.autor}</span>
+            <a href={googleMapsUrl} target="_blank" rel="noopener" class="text-eco-200 text-sm underline hover:text-white">Ver todas en Google</a>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class={`py-14 md:py-20 ${p.comparaciones ? 'bg-white' : 'bg-gray-50'}`}>
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-gray-900 border-l-4 border-eco-600 pl-6 mb-9">Preguntas frecuentes</h2>
+        <div class="space-y-8">
+          {p.faqs.map(f => (
+            <div>
+              <h3 class="font-bold text-gray-900 mb-2">{f.q}</h3>
+              <p class="text-gray-600 leading-relaxed servicio-texto" set:html={f.a} />
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="py-14 bg-white border-t border-gray-100">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        {!p.esMunicipio && (
+          <h2 class="text-xl font-bold text-gray-900 mb-5">Otros servicios de limpieza</h2>
+          <div class="flex flex-wrap gap-3 mb-10">
+            {otros.map(s => <a href={s.href} class="border border-eco-600 text-eco-700 hover:bg-eco-50 px-4 py-2.5 text-sm font-semibold transition-colors duration-150">{s.title}</a>)}
+          </div>
+        )}
+        <h2 class="text-xl font-bold text-gray-900 mb-5">{p.esMunicipio ? 'También limpiamos en' : 'Dónde trabajamos'}</h2>
+        <div class="flex flex-wrap gap-3">
+          {municipios.map(m => <a href={m.href} class="border border-gray-300 text-gray-700 hover:bg-gray-50 px-4 py-2.5 text-sm font-semibold transition-colors duration-150">Limpieza en {m.name}</a>)}
+          <a href="/zona/" class="border border-gray-300 text-gray-700 hover:bg-gray-50 px-4 py-2.5 text-sm font-semibold transition-colors duration-150">Espinosa y toda la comarca</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="presupuesto" class="py-14 md:py-16 bg-eco-700">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
+        <h2 class="text-2xl sm:text-3xl font-extrabold mb-4">{p.ctaTitulo}</h2>
+        <p class="text-eco-100 mb-8">Llama o escribe de lunes a viernes, de 9:00 a 19:00 h. El presupuesto es gratis y sin compromiso.</p>
+        <div class="flex flex-col sm:flex-row gap-3 justify-center">
+          <a href={phone} class="inline-flex items-center justify-center bg-white text-eco-900 hover:bg-eco-50 px-8 py-4 font-bold text-base transition-colors duration-150">Llamar: 605 984 005</a>
+          <a href={whatsapp} target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center border-2 border-white text-white hover:bg-eco-800 px-8 py-4 font-bold text-base transition-colors duration-150">WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <Footer lang={lang} />
+</Layout>
+
+<style is:global>
+  .servicio-texto a { color: #6d28d9; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+</style>

@@ -3,15 +3,19 @@ import type { Lang } from '../i18n/translations';
 import { t } from '../i18n/translations';
 import FloatingContact from '../components/FloatingContact.astro';
 import CookieBanner from '../components/CookieBanner.astro';
+import { googleMapsUrl } from '../data/servicios';
 
 interface Props {
   lang?: Lang;
   title?: string;
   description?: string;
   noAlternates?: boolean;
+  // Zusätzliche strukturierte Daten und Vorschaubild (Dateiname in /images) einer einzelnen Seite.
+  schema?: Record<string, unknown>;
+  image?: string;
 }
 
-const { lang = 'es', title, description, noAlternates = false } = Astro.props;
+const { lang = 'es', title, description, noAlternates = false, schema, image = 'van-lateral.jpeg' } = Astro.props;
 // GoatCounter-Code (z. B. 'limpiezas-el-valle' für limpiezas-el-valle.goatcounter.com). Leer = Tracking aus.
 const goatcounterCode = '';
 const tr = t(lang);
@@ -38,11 +42,92 @@ const legalSlugs = [
 ];
 const translatedSlugs = ['/', '/servicios/', '/nosotros/', '/referencias/', '/zona/', '/contacto/', '/fin-de-obra/', '/limpieza-profunda/', '/tapiceria/'];
 const legalEntry = legalSlugs.find(l => Object.values(l).includes(baseSlug));
-const hasAlternates = !noAlternates && (legalEntry !== undefined || translatedSlugs.includes(baseSlug));
+const hasAlternates = !noAlternates && legalEntry === undefined && translatedSlugs.includes(baseSlug);
 const esUrl = `${siteUrl}${legalEntry ? legalEntry.es : baseSlug}`;
 const enUrl = `${siteUrl}/en${legalEntry ? legalEntry.en : baseSlug}`;
 const deUrl = `${siteUrl}/de${legalEntry ? legalEntry.de : baseSlug}`;
-const ogImage = `${siteUrl}/images/van-logo.jpeg`;
+const ogImage = `${siteUrl}/images/${image}`;
+
+// Rechtsseiten sollen nicht in der Google-Suche stehen (haben früher die echten Seiten verdrängt).
+const noindex = legalEntry !== undefined;
+
+// Firmendaten für Google. Der Typ muss bei schema.org existieren ("CleaningService" gibt es dort nicht).
+// Koordinaten, Adresse und Links stimmen mit dem Google-Unternehmensprofil überein.
+const homeUrl = lang === 'es' ? `${siteUrl}/` : `${siteUrl}/${lang}/`;
+const service = (name: string, price?: Record<string, unknown>) => ({
+  '@type': 'Offer',
+  itemOffered: { '@type': 'Service', name },
+  ...(price ? { priceSpecification: { '@type': 'UnitPriceSpecification', priceCurrency: 'EUR', valueAddedTaxIncluded: false, ...price } } : {}),
+});
+const perHour = { price: 13, unitCode: 'HUR', unitText: 'hora' };
+const perM2 = { minPrice: 4, maxPrice: 6, unitCode: 'MTK', unitText: 'm²' };
+const business = {
+  '@context': 'https://schema.org',
+  '@type': ['LocalBusiness', 'HomeAndConstructionBusiness'],
+  '@id': `${siteUrl}/#business`,
+  name: 'Limpiezas El Valle',
+  alternateName: 'Eco Limpiezas El Valle',
+  description: 'Empresa de limpieza en Espinosa de los Monteros: casas y pisos, casas rurales, comunidades de vecinos, fin de obra, tapicerías y cristales en Las Merindades.',
+  url: `${siteUrl}/`,
+  telephone: '+34605984005',
+  image: [`${siteUrl}/images/van-lateral.jpeg`, `${siteUrl}/images/letrero-edificio.jpeg`, `${siteUrl}/images/van-logo.jpeg`],
+  priceRange: '13 €/hora',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'C. de Gallemo, 4',
+    postalCode: '09560',
+    addressLocality: 'Espinosa de los Monteros',
+    addressRegion: 'Burgos',
+    addressCountry: 'ES',
+  },
+  geo: { '@type': 'GeoCoordinates', latitude: 43.07949, longitude: -3.54845 },
+  hasMap: googleMapsUrl,
+  openingHoursSpecification: [{
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+    opens: '09:00',
+    closes: '19:00',
+  }],
+  areaServed: [
+    { '@type': 'AdministrativeArea', name: 'Las Merindades', containedInPlace: { '@type': 'AdministrativeArea', name: 'Burgos' } },
+    ...['Espinosa de los Monteros', 'Villarcayo de Merindad de Castilla la Vieja', 'Medina de Pomar', 'Trespaderne', 'Valle de Mena', 'Merindad de Sotoscueva', 'Merindad de Cuesta Urria', 'Merindad de Montija', 'Merindad de Valdeporres', 'Alfoz de Santa Gadea', 'Alfoz de Bricia', 'Valle de Tobalina', 'Frías', 'Oña'].map(name => ({ '@type': 'City', name })),
+  ],
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Servicios de limpieza',
+    itemListElement: [
+      service('Limpieza de casas y pisos', perHour),
+      service('Limpieza de casas rurales y segundas residencias', perHour),
+      service('Limpieza de comunidades de vecinos'),
+      service('Limpieza de fin de obra', perM2),
+      service('Limpieza de tapicerías, sofás y colchones'),
+      service('Limpieza de cristales', perHour),
+      service('Limpieza de oficinas y locales'),
+    ],
+  },
+  contactPoint: { '@type': 'ContactPoint', telephone: '+34605984005', contactType: 'customer service', availableLanguage: ['Spanish', 'English', 'German'] },
+  employee: { '@type': 'Person', name: 'Davinia Gómez Baranda' },
+  sameAs: ['https://www.facebook.com/people/Limpiezas-El-Valle/61583982393463/', googleMapsUrl],
+};
+const schemas: Record<string, unknown>[] = [business];
+if (['/', '/en/', '/de/'].includes(pathname)) schemas.push({
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${siteUrl}/#website`,
+  name: 'Limpiezas El Valle',
+  alternateName: ['Eco Limpiezas El Valle', 'limpiezas-el-valle.es'],
+  url: `${siteUrl}/`,
+  publisher: { '@id': `${siteUrl}/#business` },
+});
+else if (!noindex) schemas.push({
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Limpiezas El Valle', item: homeUrl },
+    { '@type': 'ListItem', position: 2, name: pageTitle.split(' | ')[0], item: canonicalUrl },
+  ],
+});
+if (schema) schemas.push(schema);
 ---
 
 <!doctype html>
@@ -52,7 +137,7 @@ const ogImage = `${siteUrl}/images/van-logo.jpeg`;
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{pageTitle}</title>
     <meta name="description" content={pageDesc} />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow'} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href={canonicalUrl} />
 
@@ -75,93 +160,20 @@ const ogImage = `${siteUrl}/images/van-logo.jpeg`;
     <meta property="og:image" content={ogImage} />
     <meta property="og:site_name" content="Limpiezas El Valle" />
 
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
+    <!-- Schrift Inter (OFL) vom eigenen Server: schneller und ohne Anfrage an Google -->
+    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
 
-    <!-- JSON-LD Local Business Schema -->
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "CleaningService",
-        "@id": "https://limpiezas-el-valle.es/#business",
-        "name": "Limpiezas El Valle",
-        "url": "https://limpiezas-el-valle.es",
-        "telephone": "+34605984005",
-        "image": "https://limpiezas-el-valle.es/images/van-logo.jpeg",
-        "alternateName": "Eco Limpiezas El Valle",
-        "priceRange": "€€",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "C. de Gallemo, 4",
-          "addressLocality": "Espinosa de los Monteros",
-          "postalCode": "09560",
-          "addressRegion": "Burgos",
-          "addressCountry": "ES"
-        },
-        "geo": {
-          "@type": "GeoCoordinates",
-          "latitude": 43.0711,
-          "longitude": -3.5483
-        },
-        "openingHoursSpecification": [
-          {
-            "@type": "OpeningHoursSpecification",
-            "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"],
-            "opens": "09:00",
-            "closes": "19:00"
-          }
-        ],
-        "areaServed": [
-          { "@type": "AdministrativeArea", "name": "Las Merindades", "containedInPlace": { "@type": "AdministrativeArea", "name": "Burgos" } },
-          { "@type": "City", "name": "Espinosa de los Monteros" },
-          { "@type": "City", "name": "Villarcayo" },
-          { "@type": "City", "name": "Medina de Pomar" },
-          { "@type": "City", "name": "Trespaderne" },
-          { "@type": "City", "name": "Valle de Mena" },
-          { "@type": "City", "name": "Merindad de Sotoscueva" },
-          { "@type": "City", "name": "Merindad de Cuesta Urria" },
-          { "@type": "City", "name": "Merindad de Montija" },
-          { "@type": "City", "name": "Merindad de Valdeporres" },
-          { "@type": "City", "name": "Alfoz de Santa Gadea" },
-          { "@type": "City", "name": "Alfoz de Bricia" },
-          { "@type": "City", "name": "Valle de Tobalina" },
-          { "@type": "City", "name": "Frías" },
-          { "@type": "City", "name": "Oña" }
-        ],
-        "hasOfferCatalog": {
-          "@type": "OfferCatalog",
-          "name": "Servicios de limpieza",
-          "itemListElement": [
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Limpieza doméstica" } },
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Limpieza de fin de obra" } },
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Limpieza de tapicerías" } },
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Limpieza de cristales" } },
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Limpieza de oficinas" } },
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Limpieza de comunidades de vecinos" } }
-          ]
-        },
-        "contactPoint": {
-          "@type": "ContactPoint",
-          "telephone": "+34605984005",
-          "contactType": "customer service",
-          "availableLanguage": ["Spanish", "English", "German"]
-        },
-        "employee": {
-          "@type": "Person",
-          "name": "Davinia Gómez Baranda"
-        },
-        "sameAs": [
-          "https://www.facebook.com/people/Limpiezas-El-Valle/61583982393463/"
-        ]
+    <!-- Strukturierte Daten: Firma, Website (nur Startseite), Brotkrumen (nur Unterseiten) -->
+    {schemas.map(d => <script is:inline type="application/ld+json" set:html={JSON.stringify(d)} />)}
+
+    <style is:global>
+      @font-face {
+        font-family: 'Inter';
+        font-style: normal;
+        font-weight: 400 800;
+        font-display: swap;
+        src: url('/fonts/inter-latin.woff2') format('woff2');
       }
-    </script>
-
-    <style>
       html {
         scroll-behavior: smooth;
         font-family: 'Inter', system-ui, sans-serif;
@@ -186,7 +198,8 @@ const ogImage = `${siteUrl}/images/van-logo.jpeg`;
   <body class="bg-white text-gray-800 antialiased" data-gc={goatcounterCode}>
     <slot />
     <FloatingContact lang={lang} />
-    <CookieBanner lang={lang} />
+    {/* Ohne Zählung gibt es nichts zu fragen: Der Banner erscheint erst, wenn oben ein GoatCounter-Code steht. */}
+    {goatcounterCode && <CookieBanner lang={lang} />}
     <script>
       const gcCode = document.body.dataset.gc;
       const loadAnalytics = () => {

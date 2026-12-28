@@ -1,0 +1,54 @@
+---
+import ServicioPage from '../components/ServicioPage.astro';
+---
+<ServicioPage
+  slug="/limpieza-casas-rurales/"
+  title="Limpieza de casas rurales y segundas residencias | El Valle"
+  description="Ponemos a punto tu casa rural o segunda residencia en Las Merindades antes y después de la temporada: cocina, colchones, cristales y moho. Presupuesto gratis."
+  h1="Limpieza de casas rurales y segundas residencias en Las Merindades"
+  intro="¿Tienes una casa en la comarca y no vives aquí todo el año? La dejamos limpia antes de que llegues tú o de que lleguen tus huéspedes. Llevamos todo el material y el presupuesto es gratis."
+  datos={['Antes y después de la temporada', 'Presupuesto gratis en 24 horas', 'Factura para tu alojamiento']}
+  foto={{ src: 'cocina-rural-ladrillo.jpeg', alt: 'Cocina de una casa rural con pared de ladrillo, limpia y lista para usar', w: 1280, h: 720 }}
+  textoTitulo="Que la casa esté lista cuando abras la puerta"
+  texto={[
+    'Una casa que ha pasado meses cerrada tiene polvo, humedad y olor a cerrado. Si llegas un viernes por la noche, lo último que apetece es pasar el sábado limpiando.',
+    'Dinos para qué día la necesitas y acordamos la fecha. Limpiamos a fondo cocina, baños, dormitorios y suelos, y antes de dar el trabajo por terminado revisamos el resultado.',
+    'Si alquilas la casa a turistas, podemos ir a diario, cada semana o por temporada, según tus reservas. Emitimos factura por todos los servicios.',
+  ]}
+  textoFoto={{ src: 'cocina-rural-suelo.jpeg', alt: 'Suelo de barro y encimera de una cocina rural después de la limpieza', w: 720, h: 1280 }}
+  incluyeTitulo="Qué podemos hacer en tu casa"
+  incluye={[
+    { title: 'Abrir y cerrar la temporada', desc: '<a href="/limpieza-profunda/">Limpieza a fondo</a> con armarios por dentro, cocina desengrasada y lo que hay detrás de los muebles.' },
+    { title: 'Limpieza durante la temporada', desc: 'A diario, cada semana o cuando la necesites, según tus reservas.' },
+    { title: 'Colchones y sofás', desc: 'Lavado con Kärcher de inyección y extracción contra ácaros, manchas y olores. <a href="/tapiceria/">Ver precios</a>.' },
+    { title: 'Moho y humedad', desc: 'Tratamos las manchas en paredes y techos, frecuentes en casas cerradas durante el invierno.' },
+    { title: 'Ventanas y galerías', desc: 'Cristales por dentro y por fuera, también los altos. <a href="/limpieza-de-cristales/">Limpieza de cristales</a>.' },
+    { title: 'Después de una reforma', desc: 'Quitamos el polvo y los restos para que puedas estrenarla. <a href="/fin-de-obra/">Limpieza de fin de obra</a>.' },
+  ]}
+  comparaciones={[
+    {
+      titulo: 'Moho en la esquina de una habitación, antes y después del tratamiento.',
+      antes: { src: 'moho-antes.jpeg', alt: 'Pared con manchas de moho antes de la limpieza', w: 964, h: 1280 },
+      despues: { src: 'moho-despues.jpeg', alt: 'La misma pared sin moho después de la limpieza', w: 964, h: 1280 },
+    },
+  ]}
+  preciosTitulo="Precios para casas rurales y segundas residencias"
+  precios={[
+    { item: 'Limpieza general', price: '13 € / hora' },
+    { item: 'Limpieza a fondo', price: '4 – 6 € / m²' },
+    { item: 'Colchón individual', price: '25 – 40 €' },
+    { item: 'Colchón de matrimonio', price: '40 – 70 €' },
+    { item: 'Desplazamiento fuera de Espinosa', price: '1 € / km' },
+  ]}
+  preciosNota="Precios orientativos sin IVA. El presupuesto depende del tamaño y del estado de la casa."
+  resena={{ texto: 'Extraordinario trabajo de limpieza de mi chalet. Davinia encantadora y el resultado no podía haber sido mejor', autor: 'Laura G.' }}
+  faqs={[
+    { q: '¿Cuánto cuesta limpiar una casa rural?', a: 'La limpieza general cuesta 13 € por hora. La limpieza a fondo, por ejemplo al abrir la temporada, entre 4 y 6 € por metro cuadrado según el estado. Son precios sin IVA; fuera de Espinosa se suma 1 € por kilómetro.' },
+    { q: '¿Con cuánta antelación tengo que avisar?', a: 'Normalmente bastan unos días. Para Semana Santa, los puentes y agosto escribe antes, porque muchas casas se abren a la vez.' },
+    { q: '¿Quitáis el moho de las paredes?', a: 'Sí, tratamos manchas de moho y humedad en paredes y techos. Si la humedad viene de una filtración, primero hay que reparar la causa; si no, el moho vuelve.' },
+    { q: '¿Trabajáis para alojamientos turísticos?', a: 'Sí: casas rurales, hostales y hoteles, además de restaurantes y bares. El servicio puede ser diario, semanal o por temporada, y emitimos factura.' },
+    { q: '¿A qué pueblos vais?', a: 'A Espinosa de los Monteros y a toda la comarca: Sotoscueva, Montija, Valdeporres, Villarcayo, Medina de Pomar, Valle de Mena, Tobalina, Frías, Oña y los pueblos de alrededor. Si tu casa está justo fuera, <a href="/zona/">consúltanos</a>.' },
+  ]}
+  whatsappTexto="Hola, quiero pedir presupuesto para limpiar una casa rural o segunda residencia"
+  ctaTitulo="¿Para qué día la necesitas lista?"
+/>

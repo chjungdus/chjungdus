@@ -1,0 +1,45 @@
+---
+import ServicioPage from '../components/ServicioPage.astro';
+---
+<ServicioPage
+  slug="/limpieza-de-cristales/"
+  title="Limpieza de cristales en Las Merindades | Limpiezas El Valle"
+  description="Limpieza de ventanas, galerías, mamparas y escaparates por 13 € la hora en Espinosa, Villarcayo, Medina de Pomar y toda la comarca. Presupuesto gratis."
+  h1="Limpieza de cristales y ventanas en Las Merindades"
+  intro="Ventanas por dentro y por fuera, puertas de cristal, mamparas y escaparates sin marcas. Cuesta 13 € la hora y llevamos el equipo para llegar también a los cristales altos."
+  datos={['13 € / hora, sin IVA', 'Por dentro y por fuera', 'Viviendas, comercios y comunidades']}
+  foto={{ src: 'cristales-puerta.jpeg', alt: 'Cerramiento de cristal de una casa de piedra, limpio y sin marcas', w: 960, h: 1280 }}
+  textoTitulo="Los cristales a los que no llegas"
+  texto={[
+    'Una ventana normal se limpia en un momento. Lo complicado son las de arriba: galerías, tragaluces, fachadas acristaladas o el escaparate que da a la carretera. Para eso usamos pértigas y productos específicos para vidrio.',
+    'En casas particulares lo normal es una limpieza puntual, por ejemplo en primavera. En comercios, hostelería y comunidades fijamos un día cada semana, cada quince días o cada mes.',
+    'Si los cristales tienen pintura, silicona o cemento de una reforma, entra dentro de la <a href="/fin-de-obra/">limpieza de fin de obra</a>.',
+  ]}
+  textoFoto={{ src: 'cristales-palo.jpeg', alt: 'Limpieza de ventanas altas con pértiga', w: 576, h: 1280 }}
+  incluyeTitulo="Qué cristales limpiamos"
+  incluye={[
+    { title: 'Ventanas', desc: 'Interiores y exteriores, en casas y pisos.' },
+    { title: 'Mamparas y puertas de cristal', desc: 'Sin cal, huellas ni restos de jabón.' },
+    { title: 'Escaparates y cristaleras', desc: 'Para comercios, bares y oficinas, también con frecuencia fija.' },
+    { title: 'Tragaluces y lucernarios', desc: 'Con equipo para trabajar en altura con seguridad.' },
+    { title: 'Galerías y fachadas acristaladas', desc: 'Por dentro y por fuera.' },
+    { title: 'Espejos', desc: 'En viviendas, portales y locales.' },
+  ]}
+  preciosTitulo="Cuánto cuesta limpiar los cristales"
+  precios={[
+    { item: 'Limpieza de cristales', price: '13 € / hora' },
+    { item: 'Ejemplo: 2 horas en Espinosa', price: '26 €' },
+    { item: 'Comercios y comunidades con frecuencia fija', price: 'A medida' },
+    { item: 'Desplazamiento fuera de Espinosa', price: '1 € / km' },
+  ]}
+  preciosNota="Precios orientativos sin IVA. En Espinosa de los Monteros el desplazamiento está incluido."
+  resena={{ texto: 'Limpieza excelente y precios competitivos', autor: 'Jon M.' }}
+  faqs={[
+    { q: '¿Cuánto cuesta limpiar las ventanas de una casa?', a: 'Son 13 € por hora, sin IVA. El tiempo depende del número de ventanas, de su tamaño y de si se llega bien por fuera. Dinos cuántas son y calculamos las horas en el presupuesto.' },
+    { q: '¿Limpiáis cristales en altura?', a: 'Sí, con pértigas y con equipo para trabajar en altura con seguridad. Si el acceso es complicado, podemos hacer antes una visita.' },
+    { q: '¿Podéis venir de forma periódica a mi negocio?', a: 'Sí. Para escaparates, bares y oficinas acordamos un servicio semanal, quincenal o mensual, con factura.' },
+    { q: '¿Limpiáis solo los cristales o toda la casa?', a: 'Las dos cosas. Puedes pedir solo los cristales o añadirlos a la <a href="/limpieza-de-casas/">limpieza de casa por horas</a>; el precio por hora es el mismo.' },
+  ]}
+  whatsappTexto="Hola, quiero pedir presupuesto para la limpieza de cristales"
+  ctaTitulo="¿Cuántas ventanas tienes?"
+/>

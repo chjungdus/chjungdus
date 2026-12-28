@@ -1,6 +1,7 @@
 ---
 import type { Lang } from '../i18n/translations';
 import { t } from '../i18n/translations';
+import { googleMapsUrl, googleReviewUrl } from '../data/servicios';
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
 const tr = t(lang);
@@ -54,13 +55,13 @@ function renderStars(count: number) {
         </div>
         <div>
           <div class="text-eco-300 text-2xl tracking-wider mb-1">★★★★★</div>
-          <p class="text-eco-400 text-sm">{tr.testBasedOn} {reviews.length} {tr.testBasedOnSuffix}</p>
+          <a href={googleMapsUrl} target="_blank" rel="noopener" class="text-eco-200 text-sm underline underline-offset-2 hover:text-white">{tr.testBasedOn}</a>
         </div>
       </div>
       <div class="text-center md:text-right">
         <p class="text-eco-200 text-lg font-medium mb-1">{tr.testFeedbackTitle}</p>
         <p class="text-eco-400 text-sm mb-4">{tr.testFeedbackText}</p>
-        <a href="tel:+34605984005"
+        <a href={googleReviewUrl} target="_blank" rel="noopener"
           class="inline-flex items-center gap-2 bg-white text-eco-800 hover:bg-eco-50 px-6 py-2.5 font-bold text-sm transition-colors duration-150">
           {tr.testContactBtn}
         </a>

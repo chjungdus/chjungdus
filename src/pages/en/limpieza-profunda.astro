@@ -70,15 +70,15 @@ const whatsapp = 'https://wa.me/34605984005?text=Hello%2C%20I%20would%20like%20t
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {[
-            { icon: '📦', label: 'Before or after moving home' },
-            { icon: '🌸', label: 'Spring cleaning' },
-            { icon: '🏥', label: 'After a prolonged illness' },
-            { icon: '🏡', label: 'Empty or second-hand properties' },
-            { icon: '🎄', label: 'Before celebrations or events' },
-            { icon: '📅', label: 'Annual thorough clean' },
+            { label: 'Before or after moving home' },
+            { label: 'Spring cleaning' },
+            { label: 'After a prolonged illness' },
+            { label: 'Empty or second-hand properties' },
+            { label: 'Before celebrations or events' },
+            { label: 'Annual thorough clean' },
           ].map(c => (
             <div class="flex items-center gap-3 bg-white border border-gray-200 px-4 py-3">
-              <span class="text-2xl">{c.icon}</span>
+              <svg class="w-5 h-5 text-eco-600 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
               <span class="text-gray-700 text-sm font-medium">{c.label}</span>
             </div>
           ))}
@@ -96,9 +96,7 @@ const whatsapp = 'https://wa.me/34605984005?text=Hello%2C%20I%20would%20like%20t
         <div class="border border-gray-200 overflow-hidden">
           <div class="bg-eco-900 text-white px-6 py-3 text-sm font-bold uppercase tracking-wider">Quote based on m², number of rooms and property condition</div>
           {[
-            { item: 'Flat/Apartment (1–2 bedrooms)', price: 'from €90' },
-            { item: 'Flat/Apartment (3–4 bedrooms)', price: 'from €130' },
-            { item: 'Full house', price: 'from €180' },
+            { item: 'House or flat', price: '€4 – 6 / m²' },
             { item: 'Commercial premises', price: 'Custom quote' },
           ].map(p => (
             <div class="flex items-center justify-between px-6 py-4 border-b border-gray-100 last:border-0 hover:bg-gray-50 transition-colors">

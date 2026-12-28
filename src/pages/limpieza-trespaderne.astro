@@ -4,17 +4,22 @@ import MunicipioPage from '../components/MunicipioPage.astro';
 <MunicipioPage
   slug="/limpieza-trespaderne/"
   name="Trespaderne"
-  title="Limpieza en Trespaderne | Limpiezas El Valle"
-  description="Empresa de limpieza en Trespaderne y alrededores: hogares, fin de obra, tapicerías y cristales. Presupuesto sin compromiso. Llama al 605 984 005."
+  title="Limpieza en Trespaderne, Frías y Oña | Limpiezas El Valle"
+  description="Empresa de limpieza en Trespaderne, Frías, Oña y alrededores: hogares, casas rurales, fin de obra, sofás y cristales. Presupuesto gratis: 605 984 005."
   h1="Limpieza en Trespaderne"
-  intro={[
-    "Servicio de limpieza profesional en Trespaderne y sus alrededores, con sede en Espinosa de los Monteros.",
-    "Ofrecemos limpieza de viviendas, locales y alojamientos en Trespaderne y localidades cercanas. Acudimos con todo el material y los productos, y el presupuesto siempre es gratuito y sin compromiso.",
-    "Realizamos limpieza doméstica, limpieza de fin de obra, limpieza de tapicerías con maquinaria Kärcher y limpieza de cristales. Cuéntanos qué necesitas y lo organizamos.",
+  intro="Limpiamos viviendas, locales y alojamientos en Trespaderne, Frías, Oña y los pueblos cercanos. Son 13 € la hora, con todo el material y el presupuesto gratis."
+  datos={['Hogares y alojamientos', 'Fin de obra', 'Presupuesto gratis en 24 horas']}
+  foto={{ src: 'habitacion-limpia.jpeg', alt: 'Habitación con el suelo de madera recién fregado', w: 964, h: 1280 }}
+  textoTitulo="Desde el Nela hasta Frías y Oña"
+  texto={[
+    'Trespaderne está junto al río Nela, muy cerca del Ebro. En esta parte de la comarca atendemos también a Frías, Oña y el Valle de Tobalina.',
+    'Hacemos <a href="/limpieza-de-casas/">limpieza de casas por horas</a>, limpieza de <a href="/fin-de-obra/">fin de obra</a>, lavado de <a href="/tapiceria/">sofás y colchones</a> con maquinaria Kärcher y limpieza de cristales.',
+    'Si alquilas una casa a visitantes, podemos limpiarla por temporada o cada semana, según tus reservas.',
   ]}
-  focus={[
-    { title: "Limpieza doméstica", desc: "Regular o puntual, a 13 € / hora." },
-    { title: "Tapicerías", desc: "Sofás, sillones y colchones como nuevos." },
-    { title: "Fin de obra", desc: "Desde 4 € / m² según el estado de la obra." },
+  pueblos={['Arroyuelo', 'Cadiñanos', 'Palazuelos de Cuesta Urria', 'Santotís', 'Tartalés de Cilla', 'Virués', 'Frías', 'Oña']}
+  resena={{ texto: 'Limpieza excelente y precios competitivos', autor: 'Jon M.' }}
+  faqs={[
+    { q: '¿También vais a Frías y a Oña?', a: 'Sí. Las dos están dentro de nuestra zona, igual que el Valle de Tobalina y los pueblos de alrededor.' },
+    { q: '¿Limpiáis después de una reforma?', a: 'Sí, por entre 4 y 6 € por metro cuadrado según el estado de la obra: polvo, pintura, silicona, cristales y sanitarios nuevos.' },
   ]}
 />

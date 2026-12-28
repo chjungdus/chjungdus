@@ -1,0 +1,46 @@
+---
+import ServicioPage from '../components/ServicioPage.astro';
+---
+<ServicioPage
+  slug="/limpieza-de-comunidades/"
+  title="Limpieza de comunidades y portales | Limpiezas El Valle"
+  description="Limpieza de portales, escaleras, ascensores y garajes en Espinosa, Villarcayo, Medina de Pomar y toda la comarca. Semanal, quincenal o mensual, con factura."
+  h1="Limpieza de comunidades de vecinos y portales en Las Merindades"
+  intro="Portal, escaleras, ascensor, garaje y trasteros limpios cada semana, cada quince días o cada mes. Con factura a nombre de la comunidad y siempre la misma persona al teléfono."
+  datos={['Semanal, quincenal o mensual', 'Factura a la comunidad', 'Presupuesto gratis en 24 horas']}
+  foto={{ src: 'escalera.jpeg', alt: 'Escalera interior con barandilla después de la limpieza', w: 964, h: 1280 }}
+  textoTitulo="Se acabaron los turnos de escalera"
+  texto={[
+    'Si en tu edificio la escalera se limpia por turnos y siempre acaba tocando a los mismos, hay una solución sencilla: un calendario fijo y una empresa de la comarca que lo cumple.',
+    'Acordamos con el presidente o con la administración qué zonas se limpian, cada cuánto y en qué horario. Si hace falta, visitamos antes el edificio. Después recibís un presupuesto claro, y el precio acordado es el precio final.',
+    'Para cualquier cosa habláis con Davinia, sin centralitas ni intermediarios. No subcontratamos.',
+  ]}
+  textoFoto={{ src: 'garaje.jpeg', alt: 'Garaje comunitario con el suelo limpio', w: 964, h: 1280 }}
+  incluyeTitulo="Zonas comunes que limpiamos"
+  incluye={[
+    { title: 'Portal y entrada', desc: 'Suelo, puerta y cristales de la entrada.' },
+    { title: 'Escaleras y rellanos', desc: 'Todos los tramos, con sus barandillas.' },
+    { title: 'Ascensor', desc: 'Cabina, espejo y puertas.' },
+    { title: 'Garaje y trasteros', desc: 'Suelos y zonas de paso.' },
+    { title: 'Jardín y exteriores', desc: 'Zonas exteriores que pertenecen a la comunidad.' },
+    { title: 'Cristales altos', desc: 'Ventanas de la escalera y tragaluces. <a href="/limpieza-de-cristales/">Limpieza de cristales</a>.' },
+  ]}
+  preciosTitulo="Cuánto cuesta limpiar una comunidad"
+  precios={[
+    { item: 'Limpieza de mantenimiento', price: '13 € / hora' },
+    { item: 'Ejemplo: 2 horas por visita en Espinosa', price: '26 €' },
+    { item: 'Contrato semanal, quincenal o mensual', price: 'Según el edificio' },
+    { item: 'Desplazamiento fuera de Espinosa', price: '1 € / km' },
+  ]}
+  preciosNota="Precios orientativos sin IVA. El presupuesto depende de las plantas, la superficie y la frecuencia."
+  resena={{ texto: 'Excelente trabajo y muy buen trato', autor: 'Diego M.' }}
+  faqs={[
+    { q: '¿Cuánto cuesta la limpieza de un portal?', a: 'Depende de las plantas, de los metros de zonas comunes y de la frecuencia. Como referencia, la limpieza de mantenimiento cuesta 13 € por hora, sin IVA: si el portal necesita dos horas, son 26 € por visita.' },
+    { q: '¿Cada cuánto conviene limpiar?', a: 'Con mucho paso, una vez por semana. En edificios pequeños suele bastar cada quince días o una vez al mes. Lo ajustamos a tu edificio.' },
+    { q: '¿Quién puede pedir el presupuesto?', a: 'El presidente, la administración de fincas o cualquier vecino. Te lo enviamos detallado para que puedas llevarlo a la junta.' },
+    { q: '¿Hacéis factura a nombre de la comunidad?', a: 'Sí. Danos el NIF de la comunidad al contratar el servicio y emitimos la factura a su nombre.' },
+    { q: '¿En qué localidades limpiáis comunidades?', a: 'En Espinosa de los Monteros, Villarcayo, Medina de Pomar, Valle de Mena, Trespaderne y el resto de Las Merindades.' },
+  ]}
+  whatsappTexto="Hola, quiero pedir presupuesto para la limpieza de una comunidad de vecinos"
+  ctaTitulo="¿Llevamos un presupuesto a tu próxima junta?"
+/>

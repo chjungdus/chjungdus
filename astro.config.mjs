@@ -6,6 +6,12 @@ export default defineConfig({
   integrations: [
     tailwind(),
     sitemap({
+      // Nur Seiten, die in Google stehen sollen: keine Rechtsseiten, von EN/DE nur die Startseiten.
+      filter: (page) => {
+        const path = new URL(page).pathname;
+        if (/^\/(en|de)\/.+/.test(path)) return false;
+        return !['/aviso-legal/', '/privacidad/', '/condiciones/'].includes(path);
+      },
       i18n: {
         defaultLocale: 'es',
         locales: {

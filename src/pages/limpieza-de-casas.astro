@@ -1,0 +1,48 @@
+---
+import ServicioPage from '../components/ServicioPage.astro';
+---
+<ServicioPage
+  slug="/limpieza-de-casas/"
+  title="Limpieza de casas por horas en Espinosa | Limpiezas El Valle"
+  description="Limpieza de casas y pisos por 13 € la hora en Espinosa de los Monteros y Las Merindades, regular o puntual. Presupuesto gratis: 605 984 005."
+  h1="Limpieza de casas y pisos por horas en Espinosa de los Monteros"
+  intro="Limpiamos tu casa por 13 € la hora: cada semana, cada quince días, una vez al mes o solo cuando lo necesites. Llevamos todo el material y Davinia está presente en cada servicio."
+  datos={['13 € / hora, sin IVA', 'Presupuesto gratis en 24 horas', 'Material y productos por nuestra cuenta']}
+  foto={{ src: 'cocina-domestica.jpeg', alt: 'Cocina de una vivienda después de la limpieza', w: 1280, h: 720 }}
+  textoTitulo="Tú dices qué, cuándo y cada cuánto"
+  texto={[
+    'Cada casa pide algo distinto. Nos cuentas qué estancias quieres limpiar, con qué frecuencia y a qué hora te viene bien, y con eso calculamos las horas. El presupuesto lo recibes antes de empezar y el precio acordado es el precio final.',
+    'Para el día a día basta con una limpieza de mantenimiento: baños, cocina, polvo y suelos. Si la casa ha estado cerrada, te mudas o quieres empezar de cero, te conviene más una <a href="/limpieza-profunda/">limpieza profunda</a>, que se calcula por metro cuadrado.',
+    'Trabajamos en Espinosa de los Monteros y en toda la comarca: Villarcayo, Medina de Pomar, Valle de Mena, Trespaderne, Sotoscueva, Montija y los pueblos de alrededor.',
+  ]}
+  textoFoto={{ src: 'habitacion-limpia.jpeg', alt: 'Habitación con el suelo recién fregado', w: 964, h: 1280 }}
+  incluyeTitulo="Qué limpiamos en tu casa"
+  incluye={[
+    { title: 'Cocina', desc: 'Superficies, azulejos y electrodomésticos.' },
+    { title: 'Baños', desc: 'Sanitarios, azulejos y suelos.' },
+    { title: 'Dormitorios y salón', desc: 'Polvo, muebles y superficies de todas las estancias.' },
+    { title: 'Suelos', desc: 'Aspirado y fregado en toda la vivienda.' },
+    { title: 'Ventanas por dentro', desc: 'Si también quieres los cristales por fuera, mira la <a href="/limpieza-de-cristales/">limpieza de cristales</a>.' },
+    { title: 'Sofás y colchones', desc: 'Los lavamos con máquina en tu propia casa. Es un servicio aparte: <a href="/tapiceria/">precios de tapicería</a>.' },
+  ]}
+  preciosTitulo="Cuánto cuesta la limpieza por horas"
+  precios={[
+    { item: 'Limpieza general', price: '13 € / hora' },
+    { item: 'Limpieza de mantenimiento, semanal, quincenal o mensual', price: '13 € / hora' },
+    { item: 'Ejemplo: 3 horas en Espinosa', price: '39 €' },
+    { item: 'Limpieza profunda', price: '4 – 6 € / m²' },
+    { item: 'Desplazamiento fuera de Espinosa', price: '1 € / km' },
+  ]}
+  preciosNota="Precios orientativos sin IVA. En Espinosa de los Monteros el desplazamiento está incluido."
+  resena={{ texto: 'Excelente limpieza general muy profesional y detallista […]', autor: 'Luci V.' }}
+  faqs={[
+    { q: '¿Cuánto cuesta limpiar una casa por horas?', a: 'Son 13 € por hora, sin IVA. Dos horas cuestan 26 €, tres horas 39 € y cuatro horas 52 €. En Espinosa de los Monteros no pagas desplazamiento; en el resto de la comarca se suma 1 € por kilómetro.' },
+    { q: '¿Cuántas horas necesita mi casa?', a: 'Depende de los metros, del número de baños y de cómo esté. Cuéntanoslo por teléfono o por WhatsApp y te decimos las horas en el presupuesto, gratis y en 24 horas.' },
+    { q: '¿Quién viene a limpiar?', a: 'Davinia Gómez Baranda está presente en cada servicio y no subcontratamos. Siempre sabes quién entra en tu casa.' },
+    { q: '¿Tengo que poner yo los productos?', a: 'No. Llevamos el material y los productos. Si prefieres que usemos alguno en concreto, dínoslo y lo hablamos.' },
+    { q: '¿Puedo pedir una sola limpieza?', a: 'Sí. Puedes llamarnos una sola vez, por ejemplo después de una mudanza o antes de una visita, o fijar un día cada semana, cada quince días o cada mes.' },
+    { q: '¿Qué horario tenéis?', a: 'De lunes a viernes de 9:00 a 19:00 h. Si necesitas otra hora, pregúntanos y buscamos una solución.' },
+  ]}
+  whatsappTexto="Hola, quiero pedir presupuesto para limpiar mi casa"
+  ctaTitulo="¿Cuántas horas necesita tu casa?"
+/>

@@ -42,15 +42,15 @@ const whatsapp = 'https://wa.me/34605984005?text=Hello%2C%20I%20would%20like%20t
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {[
-            { icon: '🧹', title: 'Construction dust & plaster', desc: 'Complete removal of fine construction dust from all surfaces, corners and ceilings.' },
-            { icon: '🪟', title: 'Windows & frames', desc: 'Thorough cleaning of newly installed glass panes, frames, profiles and hardware.' },
-            { icon: '🔧', title: 'Silicone & paint', desc: 'Removal of silicone residues, paint splashes and adhesives from surfaces and sanitary ware.' },
-            { icon: '🪴', title: 'Floors & tiles', desc: 'Cleaning of flooring, tiles and grout to remove construction cement and residues.' },
-            { icon: '🚿', title: 'New sanitary ware', desc: 'Unpacking and first clean of toilets, basins, shower trays and baths.' },
-            { icon: '🍳', title: 'Kitchen & radiators', desc: 'Degreasing of new kitchens, cleaning of radiators, joinery and finishing elements.' },
+            { title: 'Construction dust & plaster', desc: 'Complete removal of fine construction dust from all surfaces, corners and ceilings.' },
+            { title: 'Windows & frames', desc: 'Thorough cleaning of newly installed glass panes, frames, profiles and hardware.' },
+            { title: 'Silicone & paint', desc: 'Removal of silicone residues, paint splashes and adhesives from surfaces and sanitary ware.' },
+            { title: 'Floors & tiles', desc: 'Cleaning of flooring, tiles and grout to remove construction cement and residues.' },
+            { title: 'New sanitary ware', desc: 'Unpacking and first clean of toilets, basins, shower trays and baths.' },
+            { title: 'Kitchen & radiators', desc: 'Degreasing of new kitchens, cleaning of radiators, joinery and finishing elements.' },
           ].map(f => (
             <div class="bg-white border border-gray-200 p-6">
-              <div class="text-3xl mb-3">{f.icon}</div>
+              <svg class="w-6 h-6 text-eco-600 mb-3" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
               <h3 class="font-bold text-gray-900 mb-2">{f.title}</h3>
               <p class="text-gray-500 text-sm leading-relaxed">{f.desc}</p>
             </div>

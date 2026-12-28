@@ -7,7 +7,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const phone = 'tel:+34605984005';
 const whatsapp = 'https://wa.me/34605984005?text=Hello%2C%20I%20would%20like%20to%20request%20a%20quote';
 ---
-<Layout lang={lang} title="Upholstery Cleaning in Las Merindades | Limpiezas El Valle" description="Professional upholstery cleaning with Kärcher in Espinosa de los Monteros and Las Merindades. Sofas, armchairs, mattresses. From €40. Call or WhatsApp us.">
+<Layout lang={lang} title="Upholstery Cleaning in Las Merindades | Limpiezas El Valle" description="Professional upholstery cleaning with Kärcher in Espinosa de los Monteros and Las Merindades. 2-seater sofa: €70 – 100. Call or WhatsApp us.">
   <Header lang={lang} page="" />
   <main>
 
@@ -43,15 +43,15 @@ const whatsapp = 'https://wa.me/34605984005?text=Hello%2C%20I%20would%20like%20t
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {[
-            { icon: '💧', title: 'Pre-wash treatment', desc: 'Specialist product applied according to fabric type to loosen dirt and stains.' },
-            { icon: '🔧', title: 'Kärcher extraction', desc: 'Deep cleaning with professional injection and extraction machinery.' },
-            { icon: '✨', title: 'Stain & odour removal', desc: 'Targeted treatment for stubborn stains and ingrained odours.' },
-            { icon: '🛡️', title: 'Antimicrobial disinfection', desc: 'Elimination of mites, bacteria and allergens from the fabric.' },
-            { icon: '💨', title: 'Fast drying', desc: 'Extraction technique that minimises residual moisture for efficient drying.' },
-            { icon: '🌿', title: 'No chemical residues', desc: 'Professional products safe for people, pets and the environment.' },
+            { title: 'Pre-wash treatment', desc: 'Specialist product applied according to fabric type to loosen dirt and stains.' },
+            { title: 'Kärcher extraction', desc: 'Deep cleaning with professional injection and extraction machinery.' },
+            { title: 'Stain & odour removal', desc: 'Targeted treatment for stubborn stains and ingrained odours.' },
+            { title: 'Antimicrobial disinfection', desc: 'Elimination of mites, bacteria and allergens from the fabric.' },
+            { title: 'Fast drying', desc: 'Extraction technique that minimises residual moisture for efficient drying.' },
+            { title: 'No chemical residues', desc: 'Professional products safe for people, pets and the environment.' },
           ].map(f => (
             <div class="bg-white border border-gray-200 p-6">
-              <div class="text-3xl mb-3">{f.icon}</div>
+              <svg class="w-6 h-6 text-eco-600 mb-3" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
               <h3 class="font-bold text-gray-900 mb-2">{f.title}</h3>
               <p class="text-gray-500 text-sm leading-relaxed">{f.desc}</p>
             </div>
@@ -70,12 +70,13 @@ const whatsapp = 'https://wa.me/34605984005?text=Hello%2C%20I%20would%20like%20t
         <div class="border border-gray-200 overflow-hidden">
           <div class="bg-eco-900 text-white px-6 py-3 text-sm font-bold uppercase tracking-wider">Indicative price — final price depends on condition and fabric type</div>
           {[
-            { item: '2-seater sofa', price: 'from €40' },
-            { item: '3-seater sofa', price: 'from €55' },
-            { item: 'Armchair', price: 'from €25' },
-            { item: 'Single mattress', price: 'from €35' },
-            { item: 'Double mattress', price: 'from €45' },
-            { item: 'Dining chair', price: 'from €8' },
+            { item: '2-seater sofa', price: '€70 – 100' },
+            { item: '3-seater sofa', price: '€90 – 140' },
+            { item: 'Chaise longue / corner sofa', price: '€120 – 200' },
+            { item: 'Armchair', price: '€20 – 35' },
+            { item: 'Single mattress', price: '€25 – 40' },
+            { item: 'Double mattress', price: '€40 – 70' },
+            { item: 'Dining chair', price: 'On request' },
           ].map(p => (
             <div class="flex items-center justify-between px-6 py-4 border-b border-gray-100 last:border-0 hover:bg-gray-50 transition-colors">
               <span class="text-gray-700">{p.item}</span>

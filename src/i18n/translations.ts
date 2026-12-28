@@ -3,7 +3,7 @@ export type Lang = 'es' | 'en' | 'de';
 export const translations = {
   es: {
     // Meta
-    siteTitle: 'Limpiezas en Las Merindades | Empresa de limpieza El Valle',
+    siteTitle: 'Limpiezas El Valle | Espinosa de los Monteros y Merindades',
     siteDescription: 'Empresa de limpieza en Las Merindades: Espinosa de los Monteros, Villarcayo, Medina de Pomar y Valle de Mena. Hogar, obras y tapicerías. Presupuesto gratis.',
 
     // Header
@@ -21,9 +21,9 @@ export const translations = {
     heroTitle: 'Limpieza profesional de calidad en Las Merindades',
     heroTitleHighlight: 'de calidad',
     heroTitleEnd: 'en Las Merindades',
-    heroText1: 'Somos una empresa de limpieza integral con sede en Espinosa de los Monteros, prestando servicio en toda la comarca de Las Merindades y municipios limítrofes de la provincia de Burgos.',
+    heroText1: 'Casas y pisos, casas rurales, comunidades, fin de obra, sofás y cristales en Espinosa, Villarcayo, Medina de Pomar y toda la comarca. 13 € la hora y presupuesto gratis en 24 horas.',
     heroText2: 'Atendemos tanto a particulares como a empresas, comunidades de vecinos, establecimientos hoteleros, oficinas y locales comerciales. Nuestro trabajo se distingue por la calidad del servicio, la atención personalizada y los horarios adaptados a cada cliente.',
-    heroCta1: 'Solicitar presupuesto',
+    heroCta1: 'Llamar: 605 984 005',
     heroCta2: 'Escribir por WhatsApp',
     heroTrust1: 'Lunes a viernes de 9:00 a 19:00 h',
     heroTrust2: 'Presupuesto sin coste ni compromiso',
@@ -36,7 +36,7 @@ export const translations = {
 
     // Servicios
     sectionServicesLabel: 'Lo que hacemos',
-    sectionServicesTitle: 'Nuestros Servicios',
+    sectionServicesTitle: 'Servicios de limpieza en Las Merindades',
     sectionServicesSubtitle: 'Ofrecemos una limpieza profesional e integral para todo tipo de espacios, adaptándonos siempre a las necesidades concretas de cada cliente. Personal cualificado, atención personalizada y resultados garantizados.',
     servicesCta: 'Pedir presupuesto',
     servicesBannerTitle: '¿Necesitas un servicio diferente?',
@@ -79,7 +79,7 @@ export const translations = {
 
     // Referencias
     sectionRefLabel: 'A quién atendemos',
-    sectionRefTitle: 'Sectores de Actividad',
+    sectionRefTitle: 'Trabajos de limpieza en Las Merindades',
     sectionRefSubtitle: 'Prestamos servicios de limpieza a una amplia variedad de clientes, tanto particulares como empresas y organismos. Cada sector tiene sus necesidades específicas y nos adaptamos a todas ellas.',
     refWorksTitle: 'Algunos de nuestros trabajos',
     refPhotoNote: '* Los espacios se actualizarán con fotografías reales de trabajos realizados.',
@@ -89,11 +89,10 @@ export const translations = {
     sectionTestTitle: 'Opiniones y Valoraciones',
     sectionTestSubtitle: 'La satisfacción de nuestros clientes es el mejor indicador de la calidad de nuestro trabajo. A continuación recogemos algunas de las valoraciones recibidas.',
     testAverageLabel: 'Valoración media',
-    testBasedOn: 'Basado en',
-    testBasedOnSuffix: 'valoraciones',
+    testBasedOn: 'Ver las reseñas en Google',
     testFeedbackTitle: '¿Has trabajado con nosotros?',
     testFeedbackText: 'Tu opinión nos ayuda a mejorar y a que otros clientes puedan conocernos.',
-    testContactBtn: 'Contactar',
+    testContactBtn: 'Escribir reseña en Google',
 
     // FAQ
     sectionFaqLabel: 'Dudas frecuentes',
@@ -103,7 +102,7 @@ export const translations = {
 
     // Zona
     sectionZoneLabel: 'Área de cobertura',
-    sectionZoneTitle: 'Zona de Trabajo',
+    sectionZoneTitle: 'Limpieza en Espinosa de los Monteros y toda Las Merindades',
     sectionZoneSubtitle: 'Operamos en Espinosa de los Monteros y en toda la comarca de Las Merindades, provincia de Burgos, Castilla y León.',
     zoneText1: 'Las Merindades es una de las comarcas más extensas de Castilla y León, con más de 2.500 km² de territorio y una densidad de población reducida. Sabemos lo difícil que puede ser encontrar un servicio de limpieza de confianza en zonas rurales y pequeños municipios, y por eso cubrimos toda la comarca de manera regular.',
     zoneText2: 'Nuestra base de operaciones está en Espinosa de los Monteros, desde donde nos desplazamos a todos los puntos de la comarca. Tanto si vives en una de las localidades principales como en un pequeño pueblo o núcleo rural, estamos a tu disposición.',
@@ -111,7 +110,7 @@ export const translations = {
     zoneCallBtn: 'Consultar mi zona',
     zoneWhatsappBtn: 'Preguntar por WhatsApp',
     zoneHqTitle: 'Espinosa de los Monteros',
-    zoneHqText: 'Municipio histórico al norte de la provincia de Burgos, en el límite con Cantabria. Capital de la comarca de Las Merindades y punto de partida de nuestras operaciones.',
+    zoneHqText: 'Municipio histórico al norte de la provincia de Burgos, en el límite con Cantabria. Aquí está nuestra sede, en la calle Gallemo, 4, y desde aquí salimos a toda la comarca de Las Merindades.',
     zoneOutsideTitle: '¿Fuera de nuestra zona habitual?',
     zoneOutsideText: 'Para zonas fuera de Las Merindades, podemos valorar la cobertura. Llámanos y buscamos una solución.',
     zonePhotoLabel: 'Foto: Las Merindades',
@@ -119,13 +118,12 @@ export const translations = {
 
     // Contacto
     sectionContactLabel: 'Estamos disponibles',
-    sectionContactTitle: 'Contacto',
+    sectionContactTitle: 'Pide tu presupuesto de limpieza',
     sectionContactSubtitle: 'Puedes contactar con nosotros por teléfono o WhatsApp. Atendemos de lunes a viernes de 9:00 a 19:00 h.',
     contactResponsable: 'Responsable',
     contactRole: 'Responsable · Limpiezas El Valle',
     contactPhoneLabel: 'Teléfono / WhatsApp',
     contactHours: 'Horario de atención: lunes a viernes de 9:00 a 19:00 h.',
-    contactZone: 'Espinosa de los Monteros — Las Merindades, Burgos',
     contactFree: 'Presupuesto gratuito y sin ningún tipo de compromiso.',
     contactCallBtn: 'Llamar ahora',
     contactWhatsappBtn: 'WhatsApp',
@@ -137,15 +135,12 @@ export const translations = {
     contactCard3Desc: 'Sin coste ni compromiso. Personalizamos la propuesta a tu caso.',
     contactCard4Title: 'Respuesta rápida',
     contactCard4Desc: 'Respondemos con rapidez y gestionamos el servicio sin demoras.',
-    contactPhotoLabel: 'Foto de trabajo o del equipo',
 
     // Footer
     footerDesc: 'Empresa de limpieza integral con sede en Espinosa de los Monteros, prestando servicio en toda la comarca de Las Merindades, Burgos.',
     footerNav: 'Navegación',
     footerServices: 'Servicios',
     footerContact: 'Contacto',
-    footerZone: 'Espinosa de los Monteros',
-    footerZoneSub: 'Las Merindades, Burgos',
     footerWhatsapp: 'Escribir por WhatsApp',
     footerCopy: 'Todos los derechos reservados.',
 
@@ -156,7 +151,7 @@ export const translations = {
   },
 
   en: {
-    siteTitle: 'Limpiezas El Valle | Cleaning Service in Las Merindades',
+    siteTitle: 'Limpiezas El Valle | Cleaning in Espinosa & Las Merindades',
     siteDescription: 'Professional cleaning company in Espinosa de los Monteros and Las Merindades. Domestic, post-construction, upholstery, deep cleaning and glass. Free quote.',
 
     navHome: 'Home',
@@ -172,9 +167,9 @@ export const translations = {
     heroTitle: 'Professional cleaning you can trust in Las Merindades',
     heroTitleHighlight: 'you can trust',
     heroTitleEnd: 'in Las Merindades',
-    heroText1: 'We are a comprehensive cleaning company based in Espinosa de los Monteros, serving the entire comarca of Las Merindades and neighbouring municipalities in the province of Burgos.',
+    heroText1: 'Homes, holiday houses, shared stairwells, post-construction, sofas and windows in Espinosa, Villarcayo, Medina de Pomar and the whole area. €13 per hour, free quote within 24 hours.',
     heroText2: 'We serve both private individuals and businesses, residents\' associations, hotels, offices and commercial premises. Our work stands out for service quality, personalised attention and schedules adapted to each client.',
-    heroCta1: 'Request a quote',
+    heroCta1: 'Call: 605 984 005',
     heroCta2: 'Write on WhatsApp',
     heroTrust1: 'Monday to Friday, 9:00–19:00',
     heroTrust2: 'Free quote, no commitment',
@@ -234,11 +229,10 @@ export const translations = {
     sectionTestTitle: 'Reviews',
     sectionTestSubtitle: 'Client satisfaction is the best indicator of the quality of our work. Below we share some of the reviews we have received.',
     testAverageLabel: 'Average rating',
-    testBasedOn: 'Based on',
-    testBasedOnSuffix: 'reviews',
+    testBasedOn: 'See the reviews on Google',
     testFeedbackTitle: 'Have you worked with us?',
     testFeedbackText: 'Your opinion helps us improve and lets other clients get to know us.',
-    testContactBtn: 'Contact us',
+    testContactBtn: 'Write a Google review',
 
     sectionFaqLabel: 'Common questions',
     sectionFaqTitle: 'FAQ',
@@ -254,7 +248,7 @@ export const translations = {
     zoneCallBtn: 'Check my area',
     zoneWhatsappBtn: 'Ask on WhatsApp',
     zoneHqTitle: 'Espinosa de los Monteros',
-    zoneHqText: 'Historic municipality in the north of the province of Burgos, on the border with Cantabria. Capital of the comarca of Las Merindades and our base of operations.',
+    zoneHqText: 'Historic municipality in the north of the province of Burgos, on the border with Cantabria. Our office is here, at Calle Gallemo 4, and from here we travel throughout Las Merindades.',
     zoneOutsideTitle: 'Outside our usual area?',
     zoneOutsideText: 'For areas outside Las Merindades, we can assess coverage. Call us and we will find a solution.',
     zonePhotoLabel: 'Photo: Las Merindades',
@@ -267,7 +261,6 @@ export const translations = {
     contactRole: 'Owner · Limpiezas El Valle',
     contactPhoneLabel: 'Phone / WhatsApp',
     contactHours: 'Opening hours: Monday to Friday, 9:00–19:00.',
-    contactZone: 'Espinosa de los Monteros — Las Merindades, Burgos',
     contactFree: 'Free quote, no commitment whatsoever.',
     contactCallBtn: 'Call now',
     contactWhatsappBtn: 'WhatsApp',
@@ -279,14 +272,11 @@ export const translations = {
     contactCard3Desc: 'No cost, no obligation. We personalise the proposal to your situation.',
     contactCard4Title: 'Fast response',
     contactCard4Desc: 'We respond quickly and organise the service without delays.',
-    contactPhotoLabel: 'Photo of work or team',
 
     footerDesc: 'Comprehensive cleaning company based in Espinosa de los Monteros, serving the entire comarca of Las Merindades, Burgos.',
     footerNav: 'Navigation',
     footerServices: 'Services',
     footerContact: 'Contact',
-    footerZone: 'Espinosa de los Monteros',
-    footerZoneSub: 'Las Merindades, Burgos',
     footerWhatsapp: 'Write on WhatsApp',
     footerCopy: 'All rights reserved.',
 
@@ -296,7 +286,7 @@ export const translations = {
   },
 
   de: {
-    siteTitle: 'Limpiezas El Valle | Reinigungsservice in Las Merindades',
+    siteTitle: 'Limpiezas El Valle | Reinigung in Espinosa & Merindades',
     siteDescription: 'Reinigungsfirma in Espinosa de los Monteros und Las Merindades: Haushalt, Baureinigung, Polster, Grundreinigung und Glas. Kostenloser Kostenvoranschlag.',
 
     navHome: 'Start',
@@ -312,9 +302,9 @@ export const translations = {
     heroTitle: 'Professionelle Reinigung mit Qualität in Las Merindades',
     heroTitleHighlight: 'mit Qualität',
     heroTitleEnd: 'in Las Merindades',
-    heroText1: 'Wir sind ein umfassendes Reinigungsunternehmen mit Sitz in Espinosa de los Monteros und bieten unsere Dienstleistungen in der gesamten Comarca Las Merindades und angrenzenden Gemeinden der Provinz Burgos an.',
+    heroText1: 'Häuser, Wohnungen, Ferienhäuser, Treppenhäuser, Baureinigung, Sofas und Fenster in Espinosa, Villarcayo, Medina de Pomar und der ganzen Comarca. 13 € pro Stunde, kostenloses Angebot in 24 Stunden.',
     heroText2: 'Wir betreuen sowohl Privatpersonen als auch Unternehmen, Wohnungseigentümergemeinschaften, Hotelbetriebe, Büros und Gewerbeflächen. Unsere Arbeit zeichnet sich durch hohe Servicequalität, persönliche Betreuung und flexible Terminvereinbarung aus.',
-    heroCta1: 'Angebot anfordern',
+    heroCta1: 'Anrufen: 605 984 005',
     heroCta2: 'WhatsApp schreiben',
     heroTrust1: 'Montag bis Freitag, 9:00–19:00 Uhr',
     heroTrust2: 'Kostenloses Angebot, keine Verpflichtung',
@@ -374,11 +364,10 @@ export const translations = {
     sectionTestTitle: 'Bewertungen',
     sectionTestSubtitle: 'Die Zufriedenheit unserer Kunden ist der beste Indikator für die Qualität unserer Arbeit. Nachfolgend einige der eingegangenen Bewertungen.',
     testAverageLabel: 'Durchschnittsbewertung',
-    testBasedOn: 'Basierend auf',
-    testBasedOnSuffix: 'Bewertungen',
+    testBasedOn: 'Bewertungen bei Google ansehen',
     testFeedbackTitle: 'Haben Sie mit uns gearbeitet?',
     testFeedbackText: 'Ihre Meinung hilft uns, uns zu verbessern und anderen Kunden, uns kennenzulernen.',
-    testContactBtn: 'Kontakt',
+    testContactBtn: 'Bei Google bewerten',
 
     sectionFaqLabel: 'Häufige Fragen',
     sectionFaqTitle: 'Häufig gestellte Fragen',
@@ -394,7 +383,7 @@ export const translations = {
     zoneCallBtn: 'Mein Gebiet anfragen',
     zoneWhatsappBtn: 'Per WhatsApp fragen',
     zoneHqTitle: 'Espinosa de los Monteros',
-    zoneHqText: 'Historische Gemeinde im Norden der Provinz Burgos, an der Grenze zu Kantabrien. Hauptort der Comarca Las Merindades und unser Ausgangspunkt.',
+    zoneHqText: 'Historische Gemeinde im Norden der Provinz Burgos, an der Grenze zu Kantabrien. Hier ist unser Sitz, Calle Gallemo 4, und von hier fahren wir in die ganze Comarca Las Merindades.',
     zoneOutsideTitle: 'Außerhalb unseres üblichen Gebiets?',
     zoneOutsideText: 'Für Gebiete außerhalb von Las Merindades können wir die Abdeckung prüfen. Rufen Sie uns an und wir finden eine Lösung.',
     zonePhotoLabel: 'Foto: Las Merindades',
@@ -407,7 +396,6 @@ export const translations = {
     contactRole: 'Inhaberin · Limpiezas El Valle',
     contactPhoneLabel: 'Telefon / WhatsApp',
     contactHours: 'Geschäftszeiten: Montag bis Freitag, 9:00–19:00 Uhr.',
-    contactZone: 'Espinosa de los Monteros — Las Merindades, Burgos',
     contactFree: 'Kostenloses Angebot, völlig unverbindlich.',
     contactCallBtn: 'Jetzt anrufen',
     contactWhatsappBtn: 'WhatsApp',
@@ -419,14 +407,11 @@ export const translations = {
     contactCard3Desc: 'Kein Kostenaufwand, keine Verpflichtung. Wir passen das Angebot Ihrem Fall an.',
     contactCard4Title: 'Schnelle Antwort',
     contactCard4Desc: 'Wir antworten schnell und organisieren den Service ohne Verzögerungen.',
-    contactPhotoLabel: 'Foto der Arbeit oder des Teams',
 
     footerDesc: 'Umfassendes Reinigungsunternehmen mit Sitz in Espinosa de los Monteros, tätig in der gesamten Comarca Las Merindades, Burgos.',
     footerNav: 'Navigation',
     footerServices: 'Leistungen',
     footerContact: 'Kontakt',
-    footerZone: 'Espinosa de los Monteros',
-    footerZoneSub: 'Las Merindades, Burgos',
     footerWhatsapp: 'WhatsApp schreiben',
     footerCopy: 'Alle Rechte vorbehalten.',
 

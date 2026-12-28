@@ -4,17 +4,22 @@ import MunicipioPage from '../components/MunicipioPage.astro';
 <MunicipioPage
   slug="/limpieza-valle-de-mena/"
   name="Valle de Mena"
-  title="Limpieza en el Valle de Mena | Limpiezas El Valle"
-  description="Empresa de limpieza en el Valle de Mena: viviendas, casas rurales, fin de obra, tapicerías y cristales. Presupuesto gratuito. Llama al 605 984 005."
-  h1="Limpieza en el Valle de Mena"
-  intro={[
-    "Servicio de limpieza profesional en el Valle de Mena, con sede en Espinosa de los Monteros.",
-    "Trabajamos en el Valle de Mena y sus localidades con servicios de limpieza para viviendas, segundas residencias y casas rurales. Nos desplazamos con todo el material; fuera de Espinosa de los Monteros el desplazamiento se calcula a 1 € por kilómetro.",
-    "Si tu vivienda está cerrada parte del año, podemos hacer una limpieza a fondo antes de que la uses. También realizamos limpieza de fin de obra, tapicerías y cristales.",
+  title="Limpieza en Villasana y Valle de Mena | Limpiezas El Valle"
+  description="Limpieza en Villasana de Mena y todo el Valle de Mena: viviendas, segundas residencias, casas rurales, fin de obra y cristales. Presupuesto gratis."
+  h1="Limpieza en Villasana y el Valle de Mena"
+  intro="Limpiamos viviendas, segundas residencias y casas rurales en Villasana de Mena y en los pueblos del valle. Llevamos todo el material y el presupuesto es gratis."
+  datos={['Segundas residencias', 'Casas rurales', 'Presupuesto gratis en 24 horas']}
+  foto={{ src: 'cocina-rural-suelo.jpeg', alt: 'Cocina rural con suelo de barro recién limpiado', w: 720, h: 1280 }}
+  textoTitulo="Tu casa del valle, lista cuando llegues"
+  texto={[
+    'El Valle de Mena tiene su capital en Villasana y más de cien pueblos y barrios repartidos por el valle. Llegamos a todos ellos desde Espinosa de los Monteros con el material en la furgoneta.',
+    'Si tu casa está cerrada parte del año, hacemos una limpieza a fondo antes de que la uses: cocina, baños, dormitorios, colchones y, si hace falta, las manchas de moho y humedad. Todo está en <a href="/limpieza-casas-rurales/">limpieza de segundas residencias y casas rurales</a>.',
+    'También limpiamos después de una <a href="/fin-de-obra/">reforma</a>, y dejamos los <a href="/limpieza-de-cristales/">cristales</a> limpios por dentro y por fuera.',
   ]}
-  focus={[
-    { title: "Segundas residencias", desc: "Limpieza a fondo antes y después de cada temporada." },
-    { title: "Casas rurales", desc: "Limpieza entre estancias y mantenimiento." },
-    { title: "Fin de obra", desc: "Limpieza tras reformas y rehabilitaciones." },
+  pueblos={['Villasana de Mena', 'Mercadillo', 'Nava de Mena', 'Entrambasaguas', 'Vallejo de Mena', 'Siones', 'Lezana de Mena', 'Sopeñano', 'Villasuso de Mena', 'Taranco']}
+  resena={{ texto: 'Extraordinario trabajo de limpieza de mi chalet. Davinia encantadora y el resultado no podía haber sido mejor', autor: 'Laura G.' }}
+  faqs={[
+    { q: '¿Limpiáis casas que están cerradas todo el invierno?', a: 'Sí. Dinos qué día llegas y acordamos la limpieza a fondo antes de esa fecha, también con moho en paredes o techos.' },
+    { q: '¿Vais a los pueblos pequeños del valle?', a: 'Sí, además de Villasana vamos a Mercadillo, Nava, Entrambasaguas, Vallejo, Siones, Taranco y los demás.' },
   ]}
 />
