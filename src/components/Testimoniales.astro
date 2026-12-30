@@ -6,18 +6,16 @@ interface Props { lang: Lang; }
 const { lang } = Astro.props;
 const tr = t(lang);
 
+// Echte Google-Bewertungen im Wortlaut (gelesen am 28.12.2026, alle 5 Sterne). Hier nichts erfinden oder umschreiben.
 const reviews = [
-  { name: 'M. Carmen R.', location: 'Espinosa de los Monteros', rating: 5, service: 'Limpieza doméstica', text: 'Llevo más de un año contratando a Davinia para la limpieza de mi casa y estoy muy satisfecha. Llega puntual, trabaja con mucho cuidado y deja todo impecable. Lo que más valoro es que se adapta perfectamente a mis horarios y que puedo confiar en ella plenamente. La recomiendo sin ninguna duda.' },
-  { name: 'Jorge M.', location: 'Villarcayo', rating: 5, service: 'Limpieza de fin de obra', text: 'Contratamos a Limpiezas El Valle para la limpieza tras una reforma integral de nuestra casa. El resultado fue excelente: dejaron todo sin una mota de polvo y en un tiempo récord. El trato fue muy profesional desde el primer momento, con un presupuesto claro y sin sorpresas. Repetiría sin dudarlo.' },
-  { name: 'Ana B.', location: 'Medina de Pomar', rating: 5, service: 'Limpieza de tapicería', text: 'Le pedí a Davinia que limpiara el sofá y el colchón de mi habitación. El cambio fue increíble, especialmente en el sofá que tenía manchas que yo creía imposibles de eliminar. El proceso fue rápido, no dejó ningún olor y el tiempo de secado fue mucho menor de lo que esperaba. Un servicio excelente.' },
-  { name: 'Roberto A.', location: 'Trespaderne', rating: 5, service: 'Limpieza de oficina', text: 'Buscábamos una empresa de limpieza para nuestra oficina y encontramos a Limpiezas El Valle. Lo que más nos convenció fue la flexibilidad horaria: pueden venir fuera del horario de trabajo, lo que no interfiere con nuestra actividad. El servicio es de alta calidad y el trato muy profesional.' },
-  { name: 'Isabel F.', location: 'Espinosa de los Monteros', rating: 5, service: 'Limpieza de cristales', text: 'Tengo una casa con muchas ventanas grandes y la limpieza de cristales siempre había sido un problema para mí. Desde que lo hace Davinia, los cristales quedan perfectos, sin ningún tipo de marca o velo. El trabajo es rápido, cuidadoso y el resultado habla por sí solo. Estoy muy contenta con el servicio.' },
-  { name: 'Hostal El Valle', location: 'Las Merindades', rating: 5, service: 'Limpieza de establecimiento', text: 'Contamos con Limpiezas El Valle para el mantenimiento diario de nuestro establecimiento hostelero. Su fiabilidad y profesionalidad son fundamentales para nosotros: necesitamos que el trabajo esté hecho a tiempo y bien hecho, y nunca nos han fallado. Totalmente recomendable.' },
+  { name: 'Laura Gómez', text: 'Extraordinario trabajo de limpieza de mi chalet. Davinia encantadora y el resultado no podía haber sido mejor' },
+  { name: 'Hodei', text: 'Tenía la casa literal que parecía que había pasado el desierto por mi casa después de una obra… increíble el trabajo, estoy encantado con el resultado por más gente así de aplicada… me ha dejado la casa genial! Muy detallista !!!!' },
+  { name: 'A P', text: 'Excelente limpieza de mi sofá ,muy recomendable y el precio muy ajustado' },
+  { name: 'Luci Valhondo', text: 'Excelente limpieza general muy profesional y detallista …' },
+  { name: 'Diego Martinez', text: 'Excelente trabajo y muy buen trato' },
+  { name: 'Jon Martinez', text: 'Limpieza excelente y precios competitivos' },
 ];
-
-function renderStars(count: number) {
-  return Array.from({ length: 5 }, (_, i) => i < count ? '★' : '☆').join('');
-}
+const fuente = { es: 'Reseña en Google', en: 'Google review, in Spanish', de: 'Google-Bewertung, auf Spanisch' }[lang];
 ---
 
 <section class="py-20 md:py-28 bg-gray-50">
@@ -32,16 +30,11 @@ function renderStars(count: number) {
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-gray-200">
       {reviews.map(review => (
         <div class="bg-white p-8 flex flex-col">
-          <div class="text-eco-500 text-lg mb-4 tracking-wider">{renderStars(review.rating)}</div>
-          <p class="text-gray-600 leading-relaxed mb-6 flex-1 text-sm">"{review.text}"</p>
+          <div class="text-eco-500 text-lg mb-4 tracking-wider">★★★★★</div>
+          <p lang="es" class="text-gray-600 leading-relaxed mb-6 flex-1 text-sm">«{review.text}»</p>
           <div class="pt-4 border-t border-gray-100">
-            <div class="flex items-start justify-between gap-4">
-              <div>
-                <p class="font-bold text-gray-900">{review.name}</p>
-                <p class="text-gray-500 text-sm">{review.location}</p>
-              </div>
-              <span class="text-xs bg-eco-50 text-eco-700 border border-eco-200 px-2 py-1 font-medium whitespace-nowrap">{review.service}</span>
-            </div>
+            <p class="font-bold text-gray-900">{review.name}</p>
+            <p class="text-gray-500 text-sm">{fuente}</p>
           </div>
         </div>
       ))}

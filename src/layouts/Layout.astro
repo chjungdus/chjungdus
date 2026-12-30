@@ -222,10 +222,8 @@ if (schema) schemas.push(schema);
         const kind = href.startsWith('tel:') ? 'llamada' : href.includes('wa.me') ? 'whatsapp' : null;
         if (!kind) return;
         const where = a.dataset.loc || a.closest('section')?.id || a.closest('footer')?.tagName.toLowerCase() || 'pagina';
-        const gc = (window as any).goatcounter;
-        if (gc && gc.count) {
-          gc.count({ path: `click-${kind}/${where}`, title: `${kind} (${where}) ${location.pathname}`, event: true });
-        }
+        // Nur eine Tagessumme, ohne Cookies und ohne Personendaten (projekte/klickzaehler). Zählt nur auf der echten Domain.
+        if (/(^|\.)limpiezas-el-valle\.es$/.test(location.hostname)) navigator.sendBeacon?.('https://nexuzo-klicks.pages.dev/k', `${kind}|${where.toLowerCase()}|${location.pathname}`);
       });
       const observer = new IntersectionObserver((entries) => {
         entries.forEach(e => {
